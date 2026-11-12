@@ -1,0 +1,7 @@
+#pragma once
+namespace clouds::glsl {
+inline constexpr char vertex[] = R"GLSL(@fullscreen@)GLSL";
+inline constexpr char volume[] = R"GLSL(@volume@)GLSL";
+inline constexpr char resolve[] = R"GLSL(@resolve@)GLSL";
+inline constexpr char sky[] = R"GLSL(@sky@)GLSL";
+}
