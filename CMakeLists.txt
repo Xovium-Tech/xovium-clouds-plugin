@@ -64,9 +64,10 @@ install(TARGETS XoviumClouds XoviumCloudsGui LIBRARY DESTINATION lib/${GZ_DISTRO
 include(CTest)
 if(BUILD_TESTING)
   add_executable(cloud_flight tests/flight.cc)
+  add_executable(cloud_preview EXCLUDE_FROM_ALL tests/preview.cc)
   add_executable(cloud_settings tests/settings.cc)
   target_link_libraries(cloud_settings PRIVATE cloud_render)
-  foreach(target cloud_flight)
+  foreach(target cloud_flight cloud_preview)
     target_link_libraries(${target} PRIVATE cloud_render)
     target_compile_definitions(${target} PRIVATE
       ENGINE_LIBRARY="$<TARGET_FILE:${render}::${render}-ogre2>")
