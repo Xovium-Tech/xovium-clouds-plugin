@@ -1,0 +1,28 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    upAxis = "Z"
+    metersPerUnit = 1
+    subLayers = [@./slices.usda@]
+)
+over "World" {
+    over "Sky" {
+        color3f inputs:color = (0.32, 0.58, 1)
+    }
+    def Xform "XoviumClouds" {
+        double3 xformOp:translate = (0, 0, 320)
+        double3 xformOp:scale = (1, 1, 1)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        def Material "Cumulus" {
+            token outputs:mdl:surface.connect = </World/XoviumClouds/Cumulus/Shader.outputs:out>
+            def Shader "Shader" {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @./XoviumCumulus.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "XoviumCumulus"
+                asset inputs:day = @./cumulus.png@ (colorSpace = "raw")
+                asset inputs:mask = @./mask.png@ (colorSpace = "raw")
+                token outputs:out
+            }
+        }
+    }
+}
