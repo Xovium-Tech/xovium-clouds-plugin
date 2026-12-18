@@ -1,0 +1,7 @@
+sample on=0 frame=0 rss_KiB=244180 fds=42
+sample on=0 frame=3000 rss_KiB=244180 fds=42
+clouds=0 frames=6000 median_ms=1.17864 p95_ms=1.43574 pass_gpu_median_ms=0.001024 pass_gpu_p95_ms=0.001024 rss_delta_KiB=0 peak_delta_KiB=0 fd_delta=0
+sample on=1 frame=0 rss_KiB=248288 fds=42
+sample on=1 frame=3000 rss_KiB=248288 fds=42
+clouds=1 frames=6000 median_ms=1.15132 p95_ms=1.41766 pass_gpu_median_ms=0.262144 pass_gpu_p95_ms=0.339968 rss_delta_KiB=0 peak_delta_KiB=0 fd_delta=0
+cycle=0 rss_KiB=252396 fds=42
