@@ -36,3 +36,26 @@ The example world ran with front and downward cameras at a requested 30 Hz. Both
 
 The installed Jetty launcher was also exercised with a Cessna and PX4. Both GUI and server logged a successful draw. The other simulators have separate rendering paths. These timings apply only to Gazebo.
 
+## Reproduce
+
+Run from the repository after building both releases. A working GPU OpenGL context is required. The stream tests need the matching Gazebo Transport Python bindings and NumPy. Use a graphical session for the GUI tests. On a dual install, both Gazebo message descriptor sets may emit duplicate protobuf registration warnings. Check the actual test exit status, delivered images and plugin logs.
+
+```bash
+set -e
+for d in harmonic jetty
+do
+  ctest --test-dir "build-$d" --output-on-failure
+  python3 tests/server.py "$d"
+  QT_QPA_PLATFORM=xcb python3 tests/server.py "$d" --gui
+  (cd "build-$d" && CLOUD_CAPTURE=1 python3 ../tests/gpu.py 24000 200)
+  CLOUD_DIVISOR=3 CLOUD_SAMPLES=26 "build-$d/cloud_flight" 6000 3
+done
+```
+
+The NVIDIA wrapper uses NVML device 0 and writes `gpu.csv` and `flight.log` in the build directory. On other GPUs run `./cloud_flight 24000 200` directly there. `CLOUD_CAPTURE=1` saves PPM images including a foreground occlusion check and views from below, inside and above the cloud layer.
+
+## Other simulator checks
+
+- The Unreal 5.6 project built on Linux and ran with PX4 offscreen using Vulkan. Captures confirmed a broken cloud layer from below and above. The test checks horizontal contrast in the sky as well as actor registration. The module uses a tagged, low-priority sampling distance for the cloud layer, and removes that setting when the world shuts down.
+- Isaac Sim rendered a flat-ground test scene with an aircraft and the baked MDL material. Standard deviation of the red channel dropped from 19.84 below the bank to 9.69 inside and returned to 16.25 above. This checks camera appearance with a static aircraft. The optional SIH viewer was unavailable.
+- FlightGear 2020.3.18 reported 3D clouds enabled, coverage scattered, base 1,050 ft, thickness 1,181 ft and range 6,500 m for the zero-elevation test. This checks live properties in the simulator. The test uses its own profile and does not launch the PX4 bridge.
