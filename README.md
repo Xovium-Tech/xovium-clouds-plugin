@@ -48,3 +48,60 @@ Use Linux x86-64, Python 3.11 or newer, NumPy, CMake 3.22+, a C++17 toolchain wi
 
 The Isaac baker and the Unreal capture test additionally require Pillow. Unreal requires the Xovium engine and project build toolchain. The installer copies `unreal/XoviumClouds` into the project plugin directory and rebuilds the Linux editor target. Close the editor first. FlightGear only needs the launcher installation and an available `fgfs`. The launcher honors `FG_BINARY`, searches the session PATH and supports a local Ubuntu extraction at `tools/flightgear/usr` in the Xovium installation. Simulator runtimes and third-party aircraft assets are excluded from this repository.
 
+## Try Gazebo alone
+
+```bash
+for d in harmonic jetty
+do
+  cmake -S . -B "build-$d" -DGZ_DISTRO="$d" -DCMAKE_BUILD_TYPE=Release
+  cmake --build "build-$d" -j4
+done
+./tools/demo.sh harmonic
+# After closing that window
+./tools/demo.sh jetty
+```
+
+The [sample world](examples/clouds.sdf) has a free camera and two 30 Hz RGB streams at `/clouds/front` and `/clouds/down`. Set `GZ_PARTITION` to the same value in the launcher and any external subscriber. The demo creates an isolated partition by default. On a dual install, the demo selects the matching engine library explicitly.
+
+For your own world, add the `xovium::Clouds` world plugin alongside the Sensors system and add `XoviumCloudsGui` alongside the existing GUI plugins. Use matching values in the two blocks. The build directory must be on both `GZ_SIM_SYSTEM_PLUGIN_PATH` and `GZ_GUI_PLUGIN_PATH`.
+
+| SDF option | Default | Meaning |
+| --- | ---: | --- |
+| `base_m` | 320 | Layer base in local Z, in metres |
+| `thickness_m` | 360 | Layer depth in metres |
+| `density` | 0.024 | Extinction per metre in dense regions |
+| `range_m` | 6500 | Maximum sampled distance with a soft fade |
+| `wind_east`, `wind_north` | 4, 1 | Drift in metres per second |
+| `samples` | 40 | Maximum samples along a ray, from 8 to 96 |
+| `divisor` | 2 | Divide each image dimension by 1 to 4 |
+| `sky` | true | Set false to keep the scene's existing background |
+
+The launcher accepts `XOVIUM_CLOUD_BASE` from 1 to 30,000 m, `XOVIUM_CLOUD_HEIGHT` from 20 to 5,000 m and `XOVIUM_CLOUD_QUALITY` of `balanced` or `lite`. Lite uses 26 samples at one-third width and height in Gazebo and reduces view samples in Unreal. FlightGear and Isaac have one profile each.
+
+## Rendering and limits
+
+The Gazebo plugin bakes a periodic 256 × 256 × 40 field of density and directional lighting plus a small 3D detail texture at build time. The data ships inside each plugin. Rays skip clear regions and stop once nearly opaque. Each renderer reuses one scratch texture capped at 1280 × 800. There are no per-frame volume uploads, particle spawns or extra physics updates.
+
+The cloud layer is visual. It has no collision shape, produces no turbulence and leaves Gazebo depth and lidar measurements unchanged. Near foregrounds are protected by a depth test using the opacity-weighted distance of the cloud. Occlusion of terrain and objects embedded in the cloud is approximate. Daylight and the baked light direction are fixed. The pattern repeats over long flights.
+
+## Verification
+
+See the [measurements, test commands and memory traces](docs/performance.md). For optional renderer checks, run the following from the repository after installing the corresponding backends. They use a local display or GPU, simulator processes and isolated test views. Leave the selected test ports and instances free.
+
+```bash
+python3 tests/flightgear.py ../xovium
+python3 tests/isaac.py ../xovium
+python3 tests/unreal.py ../xovium
+```
+
+FlightGear reads the initialized weather properties on loopback port 19472. Isaac uses instance 124 and a static aircraft on a flat fixture. It checks for reduced contrast inside the layer. The first Kit launch may spend several minutes compiling shaders. Rerun after caching if the initial captures time out. Unreal runs the paired PX4 and offscreen renderer on instance 8. Inspect the views under `out/`. These are functional tests. Only the Gazebo renderer has long-run performance measurements.
+
+To generate an 18-second local Gazebo fly-through with the installed Xovium Cessna, use the commands below. The preview follows a scripted chase camera at five times simulation speed. It requires about 1.5 GB for the intermediate RGB file.
+
+```bash
+cmake --build build-jetty --target cloud_preview
+mkdir -p out
+build-jetty/cloud_preview ../xovium/simulation/gazebo-jetty/models out/chase.rgb
+ffmpeg -f rawvideo -pix_fmt rgb24 -s 1280x720 -r 30 -i out/chase.rgb \
+  -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart out/cloud-flight.mp4
+```
