@@ -1,0 +1,45 @@
+sample on=0 frame=0 rss_KiB=244464 fds=42
+sample on=0 frame=3000 rss_KiB=244464 fds=42
+sample on=0 frame=6000 rss_KiB=244464 fds=42
+sample on=0 frame=9000 rss_KiB=244464 fds=42
+sample on=0 frame=12000 rss_KiB=244464 fds=42
+sample on=0 frame=15000 rss_KiB=244464 fds=42
+sample on=0 frame=18000 rss_KiB=244464 fds=42
+sample on=0 frame=21000 rss_KiB=244464 fds=42
+clouds=0 frames=24000 median_ms=1.27985 p95_ms=1.81879 pass_gpu_median_ms=0.001024 pass_gpu_p95_ms=0.001024 rss_delta_KiB=0 peak_delta_KiB=0 fd_delta=0
+sample on=1 frame=0 rss_KiB=248560 fds=42
+sample on=1 frame=3000 rss_KiB=248560 fds=42
+sample on=1 frame=6000 rss_KiB=248560 fds=42
+sample on=1 frame=9000 rss_KiB=248560 fds=42
+sample on=1 frame=12000 rss_KiB=248560 fds=42
+sample on=1 frame=15000 rss_KiB=248560 fds=42
+sample on=1 frame=18000 rss_KiB=248560 fds=42
+sample on=1 frame=21000 rss_KiB=248560 fds=42
+clouds=1 frames=24000 median_ms=1.32213 p95_ms=2.44318 pass_gpu_median_ms=0.268288 pass_gpu_p95_ms=0.41472 rss_delta_KiB=0 peak_delta_KiB=0 fd_delta=0
+cycle=0 rss_KiB=252668 fds=42
+cycle=10 rss_KiB=278532 fds=42
+cycle=20 rss_KiB=278532 fds=42
+cycle=30 rss_KiB=280564 fds=42
+cycle=40 rss_KiB=280564 fds=42
+cycle=50 rss_KiB=280564 fds=42
+cycle=60 rss_KiB=280564 fds=42
+cycle=70 rss_KiB=280564 fds=42
+cycle=80 rss_KiB=280564 fds=42
+cycle=90 rss_KiB=280564 fds=42
+cycle=100 rss_KiB=280564 fds=42
+cycle=110 rss_KiB=280564 fds=42
+cycle=120 rss_KiB=280564 fds=42
+cycle=130 rss_KiB=280564 fds=42
+cycle=140 rss_KiB=280564 fds=42
+cycle=150 rss_KiB=280564 fds=42
+cycle=160 rss_KiB=280564 fds=42
+cycle=170 rss_KiB=280564 fds=42
+cycle=180 rss_KiB=280564 fds=42
+cycle=190 rss_KiB=280564 fds=42
+cycles=200 rss_delta_KiB=2032 fd_delta=0
+server
+harmonic front 161 frames 30.27 Hz range 168
+harmonic down 161 frames 30.25 Hz range 97
+gui
+harmonic front 166 frames 29.94 Hz range 168
+harmonic down 166 frames 29.92 Hz range 97

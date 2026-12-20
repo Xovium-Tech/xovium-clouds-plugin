@@ -1,0 +1,22 @@
+mdl 1.7;
+import ::df::*;
+import ::state::*;
+import ::tex::*;
+import ::math::*;
+
+export material XoviumCumulus(
+    uniform texture_2d day = texture_2d(),
+    uniform texture_2d mask = texture_2d()
+) =
+    let {
+        float3 st = state::texture_coordinate(0);
+        float2 uv = float2(st.x,st.y);
+        float a = tex::lookup_float(mask, uv);
+        color rgb = tex::lookup_color(day,uv);
+        material_surface side = material_surface(
+            emission: material_emission(emission: df::diffuse_edf(), intensity: rgb*3600.0));
+    } in material(
+        thin_walled: true,
+        surface: side,
+        backface: side,
+        geometry: material_geometry(cutout_opacity: math::max(0.0,a-0.01)));

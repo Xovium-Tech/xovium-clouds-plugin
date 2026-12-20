@@ -1,0 +1,9 @@
+.section .rodata
+.balign 16
+.global xov_cloud_data, xov_cloud_size
+.hidden xov_cloud_data, xov_cloud_size
+xov_cloud_data:
+.incbin "@field@"
+xov_cloud_size:
+.long xov_cloud_size - xov_cloud_data
+.section .note.GNU-stack,"",@progbits
