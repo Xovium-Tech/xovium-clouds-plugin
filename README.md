@@ -2,6 +2,8 @@
 
 Fly under, through and above drifting cumulus in Gazebo Harmonic and Jetty. The same opt-in launcher also configures the Xovium Unreal Engine, Isaac Sim and FlightGear backends.
 
+![Sunlit cloud tops viewed from a banked Jetty camera](docs/clouds.jpg)
+
 ## Start a flight
 
 From this repository, with Xovium installed in the adjacent `xovium` directory, build for the installed Gazebo release and launch the Cessna.
